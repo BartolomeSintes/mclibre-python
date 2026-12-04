@@ -4,7 +4,7 @@
 /*                                          */
 /* CSS curso: Programacion con Python       */
 /*                                          */
-/* 24 de abril de 2020                      */
+/* 3 de diciembre de 2026                   */
 /*                                          */
 
 /* CSS comun */
@@ -119,6 +119,19 @@ p.inline-con-borde {
 
 .mcl-svg-figura {
   text-align: center;
+}
+
+.mcl-svg-diagrama-temporal-desplazable {
+  width: 100%;
+  margin-inline: auto;
+  min-width: 200px;
+  padding-bottom: 5px;
+  overflow-x: auto;
+}
+
+.mcl-svg-diagrama-temporal-desplazable svg {
+  display: block;
+  margin-inline: auto;
 }
 
 .derecha {
@@ -306,6 +319,19 @@ div.terminal, div.codigo, div.powershell, div[class^="resultado"], div[class^="e
   padding: 0 5px;
   background-color: white;
   color: black;
+}
+
+div.terminal span.python-prompt {
+  font-weight: bold;
+  color: hwb(314 5% 5%);
+}
+
+div.terminal span.error-message {
+  color: hwb(300 45% 16%)
+}
+
+div.terminal span.error-message-highlight {
+  color: hwb(0 30% 5%);
 }
 
 div.resultado-captura-sin-borde {
@@ -726,4 +752,3 @@ div.ejecucion-terminal { background-color: black; color: white; border-color: gr
 .borde3 { border: red 3px double; display: inline-block; padding: 5px; }
 .borde-transparente { border: black 3px dashed; display: block; padding: 5px;}
 .borde2 span {line-height: 100%; }
-

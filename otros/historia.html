@@ -263,12 +263,17 @@
 
     <p>La imagen siguiente muestra la fecha de publicación de las últimas versiones menores de Python desde 2016. Las versiones indicadas en rojo se consideran obsoletas, las versiones indicadas con punto blanco corresponden a versiones futuras con fechas ya previstas.</p>
 
-    <p class="mcl-svg-diagrama-temporal" title="Versiones de Python">
-      <svg width="1200" viewBox="500 0 1200 680" style="font-size: 14px;">
+    <p class="mcl-svg-diagrama-temporal-desplazable" title="Versiones de Python">
+      <svg width="1740" viewBox="-50 0 1740 700" style="font-size: 14px;" id="svg2">
         <text x="740" y="40" text-anchor="middle" fill="black" font-size="30">Versiones publicadas de Python</text>
         <line x1="35" y1="370" x2="1119" y2="370" stroke-width="3" stroke="red" />
         <line x1="1119" y1="370" x2="1700" y2="370" stroke-width="3" stroke="hsl(207, 52%, 30%)" />
-        <text x="-40" y="375" text-anchor="start" fill="hsl(207, 52%, 30%)" style="font-size: 130%; font-weight: bold">Python</text>
+
+        <g class="leyenda">
+          <rect x="-60" y="0" width="95" height="700" fill="white" />
+          <text x="-40" y="375" text-anchor="start" fill="hsl(207, 52%, 30%)" style="font-size: 130%; font-weight: bold">Python</text>
+        </g>
+
         <g> <!-- Barras verticales años -->
           <line x1="60" y1="60" x2="60" y2="680" stroke-width="1" stroke-dasharray="5,5" stroke="grey" />
           <text x="105" y="80" text-anchor="middle" font-size="20">2010</text>
@@ -327,9 +332,7 @@
           <line x1="1680" y1="60" x2="1680" y2="680" stroke-width="1" stroke-dasharray="5,5" stroke="grey" />
         </g>
 
-        <!-- 2.7 -->
-        <!--
-        <g>
+        <g> <!-- 2.7 -->
           <circle cx="105" cy="370" r="5" fill="red" />
           <text x="105" y="395" text-anchor="middle" fill="red" font-size="20">2.7</text>
           <polyline points="105,370 105,120 986,120" stroke-width="3" stroke="red" fill="none" />
@@ -371,11 +374,8 @@
           <circle cx="988" cy="120" r="5" fill="red" />
           <text x="988" y="140" text-anchor="middle" fill="red" style="font-weight: bold">.18</text>
         </g>
-        -->
 
-        <!-- 3.2 -->
-        <!--
-        <g>
+        <g> <!-- 3.2 -->
           <circle cx="162" cy="370" r="5" fill="red" />
           <text x="167" y="395" text-anchor="middle" fill="red" font-size="20">3.2</text>
           <polyline points="162,370 162,170 613,170" stroke-width="3" stroke="red" fill="none" />
@@ -393,11 +393,8 @@
           <circle cx="490" cy="170" r="5" fill="red" />
           <text x="490" y="190" text-anchor="middle" fill="red" style="font-weight: bold">.6</text>
         </g>
-        -->
 
-        <!-- 3.3 -->
-        <!--
-        <g>
+        <g> <!-- 3.3 -->
           <circle cx="307" cy="370" r="5" fill="red" />
           <text x="307" y="395" text-anchor="middle" fill="red" font-size="20">3.3</text>
           <polyline points="307,370 307,220 757,220" stroke-width="3" stroke="red" fill="none" />
@@ -417,11 +414,8 @@
           <circle cx="755" cy="220" r="5" fill="red" />
           <text x="755" y="240" text-anchor="middle" fill="red" style="font-weight: bold">.7</text>
         </g>
-        -->
 
-        <!-- 3.4 -->
-        <!--
-        <g>
+        <g> <!-- 3.4 -->
           <circle cx="438" cy="370" r="5" fill="red" />
           <text x="438" y="395" text-anchor="middle" fill="red" font-size="20">3.4</text>
           <polyline points="438,370 438,270 889,270" stroke-width="3" stroke="red" fill="none" />
@@ -447,11 +441,8 @@
           <circle cx="889" cy="270" r="5" fill="red" />
           <text x="889" y="290" text-anchor="middle" fill="red" style="font-weight: bold">.10</text>
         </g>
-        -->
 
-        <!-- 3.5 -->
-        <!--
-        <g>
+        <g> <!-- 3.5 -->
           <circle cx="573" cy="370" r="5" fill="red" />
           <text x="573" y="355" text-anchor="middle" fill="red" font-size="20">3.5</text>
           <polyline points="573,370 573,620 1024,620" stroke-width="3" stroke="red" fill="none" />
@@ -477,7 +468,6 @@
           <circle cx="1022" cy="620" r="5" fill="red" />
           <text x="1022" y="640" text-anchor="middle" fill="red" style="font-weight: bold">.10</text>
         </g>
-        -->
 
         <g> <!-- 3.6 -->
           <circle cx="688" cy="370" r="5" fill="red" />
@@ -875,11 +865,6 @@
           <circle cx="1659" cy="370" r="5" fill="white" stroke="hsl(207, 52%, 30%)" stroke-width="2" />
           <text x="1659" y="395" text-anchor="middle" fill="hsl(207, 52%, 30%)" font-size="20">3.16</text>
         </g>
-
-        <!-- Para ocultar años anteriores -->
-        <rect x="498" y="40" width="100" height="660" fill="white" />
-        <line x1="570" y1="370" x2="599" y2="370" stroke-width="3" stroke="red" />
-        <text x="500" y="375" text-anchor="start" fill="hsl(207, 52%, 30%)" style="font-size: 130%; font-weight: bold">Python</text>
       </svg>
     </p>
 
@@ -1263,8 +1248,23 @@
     </ul>
   </section>
 
+  <script>
+    const svg2 = document.getElementById("svg2");
+    const contenedorsvg2 = svg2.parentElement;
+    const etiquetasvg2 = svg2.querySelector("g.leyenda");
+    svg2.append(etiquetasvg2);
+    function mueveEtiquetasvg2() {
+      // El SVG y el viewBox tienen el mismo ancho, así que 1 px equivale a 1 unidad del SVG.
+      etiquetasvg2.setAttribute("transform", `translate(${contenedorsvg2.scrollLeft} 0)`);
+    }
+    contenedorsvg2.addEventListener("scroll", mueveEtiquetasvg2);
+    contenedorsvg2.scrollLeft = contenedorsvg2.scrollWidth - contenedorsvg2.clientWidth;
+    mueveEtiquetasvg2();
+  </script>
+
+
   <footer>
-    <p class="ultmod">Última modificación de esta página: 31 de octubre de 2026</p>
+    <p class="ultmod">Última modificación de esta página: 3 de diciembre de 2026</p>
 
     <p class="licencia">
       <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/deed.es"><img src="../varios/iconos/icono-cc-by-sa.svg" alt="Licencia Creative Commons" title="Licencia Creative Commons BY-SA" width="120" height="42"></a><br>
